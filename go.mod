@@ -68,6 +68,7 @@ require (
 	github.com/dustin/go-humanize v1.1.0
 	github.com/elastic/go-libaudit/v2 v2.4.0
 	github.com/evanphx/json-patch/v5 v5.6.0
+	github.com/fsnotify/fsnotify v1.6.0
 	github.com/glaslos/tlsh v0.2.0
 	github.com/go-errors/errors v1.5.1
 	github.com/go-json-experiment/json v0.0.0-20260820222146-c27c302e5fc3
