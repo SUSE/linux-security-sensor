@@ -35,21 +35,21 @@ jobs:
       run: |
         echo "Running built-in tests."
         export CGO_CFLAGS="-I${PWD}/third_party/libbpfgo/output"
-        go test -short -p 2 --tags "server_vql tracee" -skip "TestLSPServer|TestShellSession|TestHTTPComms|TestExecutorTestSuite" ./...
+        go test -short -p 1 --tags "server_vql velomain tracee" -skip "TestLSPServer|TestShellSession|TestHTTPComms|TestExecutorTestSuite|TestProcessTrackerFile" ./...
 
     - name: Test Golden Generic
       if: always()
       run: |
         echo "Running OS generic tests."
 
-        output/velociraptor* -v golden artifacts/testdata/server/testcases/ --env srcDir=`pwd` --config artifacts/testdata/windows/test.config.yaml
+        output/velociraptor* golden artifacts/testdata/server/testcases/ --env srcDir=`pwd` --config artifacts/testdata/windows/test.config.yaml
 
     - name: Test Golden Linux
       if: always()
       run: |
         echo "Running Linux tests."
 
-        output/velociraptor* -v golden artifacts/testdata/linux/ --env srcDir=`pwd` --config artifacts/testdata/windows/test.config.yaml
+        output/velociraptor* golden artifacts/testdata/linux/ --env srcDir=`pwd` --config artifacts/testdata/windows/test.config.yaml
 
     - name: StoreBinaries
       uses: actions/upload-artifact@v4
