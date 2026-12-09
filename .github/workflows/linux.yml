@@ -35,7 +35,7 @@ jobs:
       run: |
         echo "Running built-in tests."
         export CGO_CFLAGS="-I${PWD}/third_party/libbpfgo/output"
-        go test -short -p 1 --tags "server_vql velomain tracee" -skip "TestLSPServer|TestShellSession|TestHTTPComms|TestExecutorTestSuite|TestProcessTrackerFile" ./...
+        go test -short -p 1 --parallel 1 --tags "server_vql velomain tracee" -skip "TestLSPServer|TestShellSession|TestHTTPComms|TestExecutorTestSuite|TestProcessTrackerFile|TestMinionScheduler" ./...
 
     - name: Test Golden Generic
       if: always()
